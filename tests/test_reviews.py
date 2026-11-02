@@ -3,6 +3,8 @@ import pytest
 from unittest.mock import MagicMock
 from app.services.reviews import submit_review, get_average_rating
 
+import sys
+
 # --- Equivalence Partitioning (EP) Tests ---
 
 def test_ep_valid_review_submission():
@@ -77,3 +79,10 @@ def test_nfr_performance_get_average_rating():
     
     # Assert against the measurable threshold
     assert execution_time_ms < 50, f"Performance NFR failed: calculation took {execution_time_ms:.2f}ms"
+
+
+# --- Activity: Small Commits, Safe Merges ---
+def test_feature_flag_disabled_by_default():
+    from app.services.reviews import ENABLE_ADVANCED_SCORING
+    assert ENABLE_ADVANCED_SCORING is False
+

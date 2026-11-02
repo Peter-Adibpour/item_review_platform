@@ -96,14 +96,24 @@ def submit_review(db_session, item_id: int, rating: int, comment: str = ""):
     return True
 
 
+import os
+
+# Feature Flag: Default is False so the unfinished feature stays hidden
+ENABLE_ADVANCED_SCORING = os.getenv("ENABLE_ADVANCED_SCORING", "False").lower() == "true"
+
 def get_average_rating(item_id: int, db_session):
+    if ENABLE_ADVANCED_SCORING:
+        # Half-finished feature code goes here safely
+        return 5.0
+
+    # Existing standard logic goes here
     reviews = db_session.execute(
-        "SELECT rating FROM reviews WHERE item_id = :id", 
+        "SELECT rating FROM reviews WHERE item_id = :id",
         {"id": item_id}
     ).fetchall()
-    
+
     if not reviews:
         return 0.0
-        
+
     total = sum(r.rating for r in reviews)
     return round(total / len(reviews), 1)
