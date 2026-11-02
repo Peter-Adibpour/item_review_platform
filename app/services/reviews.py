@@ -94,3 +94,16 @@ def submit_review(db_session, item_id: int, rating: int, comment: str = ""):
     )
     db_session.commit()
     return True
+
+
+def get_average_rating(item_id: int, db_session):
+    reviews = db_session.execute(
+        "SELECT rating FROM reviews WHERE item_id = :id", 
+        {"id": item_id}
+    ).fetchall()
+    
+    if not reviews:
+        return 0.0
+        
+    total = sum(r.rating for r in reviews)
+    return round(total / len(reviews), 1)
