@@ -1,0 +1,23 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv/
+
+# Node.js-generated files
+node_modules/
+
+# Environment variables
+# --contains sensitive information, do not commit to version control--
+.env
+
+# Local IDE and editor settings
+.vscode/
+
+# Local documentation
+docs/

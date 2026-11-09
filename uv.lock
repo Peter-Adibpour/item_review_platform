@@ -98,7 +98,7 @@ wheels = [
 [[package]]
 name = "item-review"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "psycopg", extra = ["binary"] },

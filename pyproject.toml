@@ -1,7 +1,7 @@
 [project]
 name = "item-review"
 version = "0.1.0"
-description = "Add your description here"
+description = "Full-stack Item Registration & Review Platform API built with FastAPI, SQLAlchemy, and PostgreSQL."
 readme = "README.md"
 authors = [
     { email = "padibpour1@collin.edu" }
@@ -16,10 +16,3 @@ dependencies = [
     "sqlalchemy>=2.1.4",
     "uvicorn>=0.54.0",
 ]
-
-[project.scripts]
-item-review = "item_review:main"
-
-[build-system]
-requires = ["uv_build>=0.12.7,<0.13.0"]
-build-backend = "uv_build"
