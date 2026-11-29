@@ -74,3 +74,9 @@ This branch serves as a stable, backend-exclusive milestone for the Item Review 
 
 * **Functional Baseline:** All API interactions, business logic validation, and database operations are tested and executed via FastAPI's native Swagger UI (`/docs`). It proves the core application logic works without frontend dependencies.
 * **Deliverable Fallback:** It acts as a secure checkpoint for capstone sprint deliverables. As custom HTML/JS frontends are explored and integrated in subsequent branches, this branch guarantees that a fully functional, structured API remains intact and ready for submission regardless of frontend complexities encountered before the end of the semester.
+
+### `ui_modern_api_renderers`
+
+This branch adds Scalar as a modern API reference renderer while keeping the existing Swagger UI at `/docs`.
+
+* **Scalar URL:** The reference is served at `/scalar` (dark mode on by default). `/` redirects to `/scalar`.

@@ -1,5 +1,7 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse, RedirectResponse
+from scalar_fastapi import get_scalar_api_reference
 
 from app import models
 from app.database.base import Base
@@ -28,3 +30,17 @@ app.include_router(reviews_router)
 @app.get("/health", tags=["General"])
 def health_check() -> dict[str, str]:
     return {"status": "healthy"}
+
+
+@app.get("/scalar", include_in_schema=False)
+def scalar_api_reference() -> HTMLResponse:
+    return get_scalar_api_reference(
+        openapi_url=app.openapi_url,
+        title=app.title,
+        dark_mode=True,
+    )
+
+
+@app.get("/", include_in_schema=False)
+def root_redirect() -> RedirectResponse:
+    return RedirectResponse(url="/scalar")
