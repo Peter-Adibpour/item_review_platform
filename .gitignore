@@ -21,3 +21,7 @@ node_modules/
 
 # Local documentation
 docs/
+
+# Local AI Agent files
+.cursor/
+.cursor/log.md

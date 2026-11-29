@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Add Item{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <h1>Add Item</h1>
+    <p class="muted">Creates an item for {{ current_user.username }} (id {{ current_user.user_id }}).</p>
+  </div>
+</section>
+
+<form class="card form-card" method="post" action="/ui/items/new?mock_user={{ current_user.role.value }}">
+  <input type="hidden" name="mock_user" value="{{ current_user.role.value }}">
+  <div>
+    <label for="item_name">Name</label>
+    <input id="item_name" name="item_name" minlength="1" maxlength="120" required value="{{ form.item_name }}">
+    {% if field_errors.item_name %}
+    <p class="field-error">{{ field_errors.item_name }}</p>
+    {% endif %}
+  </div>
+  <div>
+    <label for="item_category">Category</label>
+    <input id="item_category" name="item_category" maxlength="50" value="{{ form.item_category }}">
+    {% if field_errors.item_category %}
+    <p class="field-error">{{ field_errors.item_category }}</p>
+    {% endif %}
+  </div>
+  <div>
+    <label for="item_description">Description</label>
+    <textarea id="item_description" name="item_description" minlength="1" maxlength="500" required>{{ form.item_description }}</textarea>
+    {% if field_errors.item_description %}
+    <p class="field-error">{{ field_errors.item_description }}</p>
+    {% endif %}
+  </div>
+  <button type="submit">Create item</button>
+</form>
+{% endblock %}

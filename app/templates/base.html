@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Item Review{% endblock %}</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/?mock_user={{ current_user.role.value }}">Item Review</a>
+      <ul class="nav-links">
+        <li>
+          <a href="/?mock_user={{ current_user.role.value }}" {% if request.url.path == "/" %}class="active"{% endif %}>Item Catalog</a>
+        </li>
+        <li>
+          <a href="/ui/items/new?mock_user={{ current_user.role.value }}" {% if request.url.path == "/ui/items/new" %}class="active"{% endif %}>Add Item</a>
+        </li>
+        <li>
+          <a href="/docs">Swagger API Docs</a>
+        </li>
+      </ul>
+      <form class="user-switch" method="get" action="{{ request.url.path }}">
+        <label for="mock-user">Active user</label>
+        <select id="mock-user" name="mock_user">
+          {% for user in mock_users %}
+          <option value="{{ user.role.value }}" {% if user.user_id == current_user.user_id %}selected{% endif %}>
+            {{ user.username }} (id {{ user.user_id }}, {{ user.role.value }})
+          </option>
+          {% endfor %}
+        </select>
+        <button type="submit">Switch</button>
+      </form>
+    </div>
+  </header>
+  <main class="container">
+    {% if error %}
+    <p class="banner banner-error" role="alert">{{ error }}</p>
+    {% endif %}
+    {% if notice %}
+    <p class="banner banner-status" role="status">{{ notice }}</p>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

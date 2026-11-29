@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Item Catalog{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+  <div>
+    <h1>Item Catalog</h1>
+    <p class="muted">Every item currently registered on the platform.</p>
+  </div>
+</section>
+
+{% if catalog %}
+<div class="catalog">
+  {% for entry in catalog %}
+  <article class="card">
+    <p class="badge">{{ entry.item.item_category }}</p>
+    <h2>
+      <a href="/ui/items/{{ entry.item.item_id }}?mock_user={{ current_user.role.value }}">{{ entry.item.item_name }}</a>
+    </h2>
+    <p>{{ entry.item.item_description }}</p>
+    <p class="meta">Added by {{ entry.owner_name }}</p>
+    {% if entry.average_rating is not none %}
+    <p class="rating">
+      <span class="stars" style="--score: {{ (entry.average_rating / 10 * 100) | round(2) }}" aria-hidden="true">
+        <span class="stars-base">★★★★★★★★★★</span>
+        <span class="stars-fill">★★★★★★★★★★</span>
+      </span>
+      <span>{{ entry.average_rating }} / 10 · {{ entry.review_count }} review{% if entry.review_count != 1 %}s{% endif %}</span>
+    </p>
+    {% else %}
+    <p class="rating muted">No ratings yet</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">No items yet. <a href="/ui/items/new?mock_user={{ current_user.role.value }}">Add the first item</a>.</p>
+{% endif %}
+{% endblock %}

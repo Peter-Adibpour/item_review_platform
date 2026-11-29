@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}{% if item %}{{ item.item_name }}{% else %}Item not found{% endif %}{% endblock %}
+
+{% block content %}
+{% if item %}
+<article class="card">
+  <p class="badge">{{ item.item_category }}</p>
+  <h1>{{ item.item_name }}</h1>
+  <p>{{ item.item_description }}</p>
+  <p class="meta">Added by {{ owner_name }} · owner id {{ item.item_owner }}</p>
+  {% if average_rating is not none %}
+  <p class="rating">
+    <span class="stars" style="--score: {{ (average_rating / 10 * 100) | round(2) }}" aria-hidden="true">
+      <span class="stars-base">★★★★★★★★★★</span>
+      <span class="stars-fill">★★★★★★★★★★</span>
+    </span>
+    <span>Average {{ average_rating }} / 10</span>
+  </p>
+  {% else %}
+  <p class="rating muted">No ratings yet</p>
+  {% endif %}
+</article>
+
+<section>
+  <h2>Reviews</h2>
+  {% if reviews %}
+  <ul class="review-list">
+    {% for review in reviews %}
+    <li>
+      <p class="rating">
+        <span class="stars" style="--score: {{ (review.rate / 10 * 100) | round(2) }}" aria-hidden="true">
+          <span class="stars-base">★★★★★★★★★★</span>
+          <span class="stars-fill">★★★★★★★★★★</span>
+        </span>
+        <span>{{ review.rate }} / 10</span>
+      </p>
+      <p>{{ review.review_text }}</p>
+      <p class="meta">{{ review.author_name }} · user id {{ review.user_id }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">No reviews yet.</p>
+  {% endif %}
+</section>
+
+<section class="card">
+  <h2>Write a review</h2>
+  <p class="muted">Rating uses the review schema: a whole number from 0 to 10, plus review text. Domain errors, including the daily review limit, appear above the page.</p>
+  {% if item.item_owner == current_user.user_id %}
+  <p class="meta">The active mock user owns this item. Switch users in the navbar to review as someone else.</p>
+  {% endif %}
+  <form class="form-card" method="post" action="/ui/items/{{ item.item_id }}/reviews?mock_user={{ current_user.role.value }}">
+    <input type="hidden" name="mock_user" value="{{ current_user.role.value }}">
+    <div>
+      <label for="rate">Rating</label>
+      <select id="rate" name="rate" required>
+        <option value="" {% if form.rate == "" %}selected{% endif %}>Select a rating</option>
+        {% for value in range(0, 11) %}
+        <option value="{{ value }}" {% if form.rate == value|string %}selected{% endif %}>{{ value }} / 10</option>
+        {% endfor %}
+      </select>
+      {% if field_errors.rate %}
+      <p class="field-error">{{ field_errors.rate }}</p>
+      {% endif %}
+    </div>
+    <div>
+      <label for="review_text">Review</label>
+      <textarea id="review_text" name="review_text" minlength="1" maxlength="1000" required>{{ form.review_text }}</textarea>
+      {% if field_errors.review_text %}
+      <p class="field-error">{{ field_errors.review_text }}</p>
+      {% endif %}
+    </div>
+    <button type="submit">Submit review</button>
+  </form>
+</section>
+{% else %}
+<p><a href="/?mock_user={{ current_user.role.value }}">Back to the catalog</a></p>
+{% endif %}
+{% endblock %}

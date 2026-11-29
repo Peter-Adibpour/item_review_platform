@@ -74,3 +74,16 @@ This branch serves as a stable, backend-exclusive milestone for the Item Review 
 
 * **Functional Baseline:** All API interactions, business logic validation, and database operations are tested and executed via FastAPI's native Swagger UI (`/docs`). It proves the core application logic works without frontend dependencies.
 * **Deliverable Fallback:** It acts as a secure checkpoint for capstone sprint deliverables. As custom HTML/JS frontends are explored and integrated in subsequent branches, this branch guarantees that a fully functional, structured API remains intact and ready for submission regardless of frontend complexities encountered before the end of the semester.
+
+### `ui_server_side_templating`
+
+This checkpoint adds a dark, server-rendered Jinja2 interface in front of the existing service layer. HTML routes set `include_in_schema=False`, and the JSON API routers, exception handlers, and `/docs` stay in place. Styles and page assets are mounted at `/static`.
+
+The navbar links to the catalog, the add-item form, and Swagger. It also switches the active mock user between the `member` and `admin` accounts defined in `app/auth/users.py`, so a review can be submitted as a different user than the item owner.
+
+**Routes:**
+
+* `GET /` renders the item catalog, including category, description, and the average rating aggregated from reviews returned by the service layer.
+* `GET /ui/items/new` and `POST /ui/items/new` render the item form and create an item through `ItemService`. A successful create redirects with status `303` to the new item's detail page.
+* `GET /ui/items/{item_id}` renders one item, its average rating, and its reviews.
+* `POST /ui/items/{item_id}/reviews` submits a review through `ReviewService`. Success redirects with status `303` back to the item. Domain validation errors, such as the daily review limit, re-render the page with an inline message.
