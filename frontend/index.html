@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Item Review</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div>
+        <p class="brand-kicker">Item Review Platform</p>
+        <h1>Catalog</h1>
+      </div>
+    </div>
+    <div class="user-switch">
+      <label for="user-switcher">Signed in as</label>
+      <select id="user-switcher">
+        <option value="member">member</option>
+        <option value="admin">admin</option>
+      </select>
+      <span id="role-badge" class="badge">member</span>
+    </div>
+  </header>
+
+  <div id="status-banner" class="banner" hidden></div>
+
+  <main class="layout">
+    <section class="panel" aria-labelledby="catalog-heading">
+      <div class="panel-head">
+        <h2 id="catalog-heading">Items</h2>
+        <button type="button" id="refresh-button" class="ghost">Refresh</button>
+      </div>
+      <ul id="item-list" class="item-list"></ul>
+      <p id="catalog-empty" class="empty" hidden>No items yet. Add one with the form.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="detail-heading">
+      <h2 id="detail-heading">Item detail</h2>
+      <div id="detail-empty" class="empty">Select an item to see its description, average rating, and reviews.</div>
+      <article id="detail" hidden>
+        <p class="meta" id="detail-meta"></p>
+        <h3 id="detail-name"></h3>
+        <p class="category" id="detail-category"></p>
+        <p id="detail-description"></p>
+        <p class="average" id="detail-average"></p>
+        <h3 class="subhead">Reviews</h3>
+        <ul id="review-list" class="review-list"></ul>
+        <p id="reviews-empty" class="empty" hidden>No reviews for this item yet.</p>
+      </article>
+    </section>
+
+    <section class="panel" aria-labelledby="add-item-heading">
+      <h2 id="add-item-heading">Add item</h2>
+      <form id="item-form">
+        <label for="item-name">Name</label>
+        <input id="item-name" name="item_name" type="text" required maxlength="120" autocomplete="off">
+
+        <label for="item-category">Category</label>
+        <input id="item-category" name="item_category" type="text" maxlength="50" value="item" autocomplete="off">
+
+        <label for="item-description">Description</label>
+        <textarea id="item-description" name="item_description" required maxlength="500" rows="4"></textarea>
+
+        <p id="item-form-error" class="form-error" hidden></p>
+        <button type="submit">Create item</button>
+      </form>
+    </section>
+
+    <section class="panel" aria-labelledby="add-review-heading">
+      <h2 id="add-review-heading">Add review</h2>
+      <form id="review-form">
+        <p class="hint" id="review-target">Select an item before submitting a review.</p>
+
+        <label for="review-rate">Rating (0–10)</label>
+        <input id="review-rate" name="rate" type="number" min="0" max="10" step="1" value="0" required>
+
+        <label for="review-text">Review</label>
+        <textarea id="review-text" name="review_text" required maxlength="1000" rows="4"></textarea>
+
+        <p id="review-form-error" class="form-error" hidden></p>
+        <button type="submit" id="review-submit" disabled>Submit review</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

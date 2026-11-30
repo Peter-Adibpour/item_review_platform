@@ -74,3 +74,23 @@ This branch serves as a stable, backend-exclusive milestone for the Item Review 
 
 * **Functional Baseline:** All API interactions, business logic validation, and database operations are tested and executed via FastAPI's native Swagger UI (`/docs`). It proves the core application logic works without frontend dependencies.
 * **Deliverable Fallback:** It acts as a secure checkpoint for capstone sprint deliverables. As custom HTML/JS frontends are explored and integrated in subsequent branches, this branch guarantees that a fully functional, structured API remains intact and ready for submission regardless of frontend complexities encountered before the end of the semester.
+
+### `ui_decoupled_frontend`
+
+This branch adds a standalone dark-themed page in `frontend/` that talks to the existing JSON API. The HTML, CSS, and JavaScript are not served by FastAPI. API routers, exception handlers, and `/docs` stay in place. CORS allows the local static-server origins `http://localhost:5500`, `http://127.0.0.1:5500`, `http://localhost:3000`, and `http://127.0.0.1:3000`.
+
+**Run the backend** (project root, with `.env` configured):
+
+```bash
+uv run uvicorn app.main:app --reload --env-file .env
+```
+
+The API listens at `http://127.0.0.1:8000`. Interactive docs remain at `http://127.0.0.1:8000/docs`.
+
+**Serve the frontend** from a second terminal:
+
+```bash
+python -m http.server 5500 -d frontend
+```
+
+Open `http://127.0.0.1:5500`. The page sends `Authorization: Bearer member-demo-token` or `Authorization: Bearer admin-demo-token`, matching the mock users in `app/auth/users.py`. Switch users from the navbar. Creating items and reviews uses the same daily limits and validation errors the API already returns.
